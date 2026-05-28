@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppEventos.Views.CadastroEvento"
+             Title="Cadastro de Evento"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Label Text="Novo Evento"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#2C3E50"
+                   HorizontalOptions="Center"
+                   />
+
+            <Label Text="Nome do Evento" FontAttributes="Bold" TextColor="#555"/>
+            <Entry x:Name="ent_nome"
+                   Placeholder="Ex: Congresso de Tecnologia 2025"
+                   BackgroundColor="#555"
+                   TextColor="white"/>
+
+            <Label Text="Local do Evento" FontAttributes="Bold" TextColor="#555"/>
+            <Entry x:Name="ent_local"
+                   Placeholder="Ex: Centro de Convenções, São Paulo"
+                   BackgroundColor="#555"
+                   TextColor="white"/>
+
+            <Label Text="Data de Início" FontAttributes="Bold" TextColor="#555"/>
+            <DatePicker x:Name="dtpck_inicio"
+                        Format="dd/MM/yyyy"
+                        BackgroundColor="#555"
+                        TextColor="White"
+                        DateSelected="dtpck_inicio_DateSelected"/>
+
+            <Label Text="Data de Término" FontAttributes="Bold" TextColor="#555"/>
+            <DatePicker x:Name="dtpck_termino"
+                        Format="dd/MM/yyyy"
+                        BackgroundColor="#555"
+                        TextColor="White"/>
+
+            <Label Text="Número de Participantes" FontAttributes="Bold" TextColor="#555"/>
+            <HorizontalStackLayout Spacing="16" VerticalOptions="Center" BackgroundColor="#555">
+                <Stepper x:Name="stp_participantes"
+                         Minimum="1"
+                         Maximum="1"
+                         Increment="1"
+                         Value="1"
+                         ValueChanged="stp_participantes_ValueChanged"/>
+                <Label x:Name="lbl_participantes"
+                       Text="1 participante"
+                       VerticalOptions="Center"
+                       TextColor="white"
+                       FontSize="16"/>
+            </HorizontalStackLayout>
+
+            <Label Text="Custo por Participante (R$)" FontAttributes="Bold" TextColor="#555"/>
+            <Entry x:Name="ent_custo"
+                   Placeholder="0,00"
+                   Keyboard="Numeric"
+                   BackgroundColor="#555"
+                   TextColor="White"/>
+
+            <Button x:Name="btn_cadastrar"
+                    Text="Cadastrar Evento"
+                    BackgroundColor="#2980B9"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    CornerRadius="10"
+                    HeightRequest="52"
+                    Margin="0,12,0,0"
+                    Clicked="btn_cadastrar_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
